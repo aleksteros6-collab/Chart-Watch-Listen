@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Смотри и Слушай 2.0 — Итоговый выпуск 2026</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 50%, #0d1b2a 100%);
+            color: #e0e7ff;
+            margin: 0;
+            padding: 30px 15px 60px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            font-size: 1em;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+        .garland {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 10px;
+            background: repeating-linear-gradient(90deg,
+                #ef4444 0 18px, #22c55e 18px 36px,
+                #fbbf24 36px 54px, #3b82f6 54px 72px);
+            z-index: 100;
+            box-shadow: 0 0 12px rgba(255,255,255,0.35);
+        }
+        .container {
+            max-width: 1100px;
+            margin: 40px auto 0;
+            background: rgba(15, 25, 50, 0.93);
+            border-radius: 20px;
+            padding: 35px 25px;
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.35);
+            border: 1px solid #3b82f6;
+            position: relative;
+            z-index: 10;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin: 0 0 8px;
+            color: #60a5fa;
+            text-shadow: 0 0 20px rgba(96, 165, 250, 0.7);
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 1.35em;
+            color: #fcd34d;
+            margin-bottom: 8px;
+        }
+        .year-badge {
+            text-align: center;
+            font-size: 1.15em;
+            color: #93c5fd;
+            margin-bottom: 25px;
+        }
+        .intro {
+            text-align: center;
+            background: rgba(30, 58, 138, 0.4);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 30px;
+            border: 1px dashed #60a5fa;
+            line-height: 1.5;
+        }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+        th {
+            background: linear-gradient(to bottom, #2563eb, #1d4ed8);
+            color: white;
+            padding: 14px 10px;
+            font-size: 1em;
+            text-transform: uppercase;
+        }
+        td {
+            padding: 13px 11px;
+            background: rgba(30, 58, 138, 0.45);
+            border-left: 5px solid transparent;
+            transition: all 0.22s ease;
+            vertical-align: middle;
+        }
+        tr:hover td {
+            background: rgba(59, 130, 246, 0.35);
+            border-left: 5px solid #60a5fa;
+            transform: translateX(5px);
+        }
+        .position {
+            text-align: center;
+            font-size: 1.55em;
+            font-weight: bold;
+            color: #93c5fd;
+            width: 60px;
+        }
+        .cover-img {
+            width: 62px;
+            height: 62px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .track { font-size: 1.1em; font-weight: bold; color: #ffffff; }
+        .artist { color: #bfdbfe; font-size: 0.92em; }
+        .peak {
+            display: inline-block;
+            background: rgba(251, 191, 36, 0.15);
+            color: #fcd34d;
+            font-size: 0.82em;
+            padding: 2px 7px;
+            border-radius: 6px;
+            margin-left: 6px;
+        }
+        .points {
+            text-align: center;
+            color: #93c5fd;
+            font-weight: bold;
+            font-size: 1.15em;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #93c5fd;
+            font-size: 0.95em;
+        }
+        .footer span { color: #fcd34d; }
+        .decor-left, .decor-right {
+            position: absolute;
+            font-size: 2em;
+            opacity: 0.7;
+        }
+        .decor-left { top: 18px; left: 18px; }
+        .decor-right { top: 18px; right: 18px; }
+    </style>
+</head>
+<body>
+    <div class="garland"></div>
+
+    <div class="container">
+        <div class="decor-left">🎄</div>
+        <div class="decor-right">🎄</div>
+
+        <h1>Смотри и Слушай 2.0</h1>
+        <div class="subtitle">Итоговый выпуск 2026</div>
+        <div class="year-badge">Лучшие треки года по сумме очков</div>
+
+        <div class="intro">
+            Очки начислялись каждую неделю: 1 место = 40 очков, 2 место = 39 … 40 место = 1 очко.<br>
+            Здесь собраны 40 треков с наибольшей суммой очков за весь 2026 год.
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Обложка</th>
+                    <th>Трек</th>
+                    <th>Очки 2026</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 1 -->
+                <tr class="track-item">
+                    <td class="position">1</td>
+                    <td>
+                        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/f/f0/Dracula_by_Tame_Impala.jpg/250px-Dracula_by_Tame_Impala.jpg" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/Tame_Impala_-_Dracula_79863015.mp3cut.net.mp3" alt="Tame Impala">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Tame Impala <span class="peak">пик 1</span></div>
+                        <div class="artist">Dracula</div>
+                    </td>
+                    <td class="points">1184</td>
+                </tr>
+
+                <!-- 2 -->
+                <tr class="track-item">
+                    <td class="position">2</td>
+                    <td>
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/69/10/8a/69108a18-55ec-d774-a653-90b2242733db/199538765458.jpg/800x800cc.jpg" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/Raye_-_WHERE_IS_MY_HUSBAND_79814814.mp3cut.net.mp3" alt="RAYE">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">RAYE <span class="peak">пик 1</span></div>
+                        <div class="artist">WHERE IS MY HUSBAND!</div>
+                    </td>
+                    <td class="points">1097</td>
+                </tr>
+
+                <!-- 3 -->
+                <tr class="track-item">
+                    <td class="position">3</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/meduza-dont-wanna-go-home.jpg" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/meduza.henry.camamile.mp3" alt="MEDUZA">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">MEDUZA & Henry Camamile <span class="peak">пик 1</span></div>
+                        <div class="artist">Don't Wanna Go Home</div>
+                    </td>
+                    <td class="points">1042</td>
+                </tr>
+
+                <!-- 4 -->
+                <tr class="track-item">
+                    <td class="position">4</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/vintage.culture.gabbs.lost.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/vintage.culture.lost.mp3" alt="Vintage Culture">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Vintage Culture & Gabss <span class="peak">пик 1</span></div>
+                        <div class="artist">Lost</div>
+                    </td>
+                    <td class="points">987</td>
+                </tr>
+
+                <!-- 5 -->
+                <tr class="track-item">
+                    <td class="position">5</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/alan.walker.broken.strings.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/alan.walker.broken.strings.mp3" alt="Alan Walker">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Alan Walker & Isabella Melkman & Katherine O'Ryan <span class="peak">пик 1</span></div>
+                        <div class="artist">Broken Strings</div>
+                    </td>
+                    <td class="points">951</td>
+                </tr>
+
+                <!-- 6 -->
+                <tr class="track-item">
+                    <td class="position">6</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/dave.tems.raindance.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/dave.tems.mp3" alt="Dave">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Dave feat. Tems <span class="peak">пик 1</span></div>
+                        <div class="artist">Raindance</div>
+                    </td>
+                    <td class="points">918</td>
+                </tr>
+
+                <!-- 7 -->
+                <tr class="track-item">
+                    <td class="position">7</td>
+                    <td>
+                        <img src="https://avatars.yandex.net/get-music-content/16616584/9e54ae66.a.38878697-1/m1000x1000" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/Sonny_Fodera_-_Think_About_Us_feat_Poppy_Baskcomb_Extended_Mix_80237391.mp3cut.net.mp3" alt="Sonny Fodera">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Sonny Fodera & D.O.D & Poppy Baskcomb <span class="peak">пик 1</span></div>
+                        <div class="artist">Think About Us</div>
+                    </td>
+                    <td class="points">876</td>
+                </tr>
+
+                <!-- 8 -->
+                <tr class="track-item">
+                    <td class="position">8</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/taylor.swift.jpg" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/Taylor.Swift.-.The.Fate.of.Ophelia.hitmos.fm.mp3" alt="Taylor Swift">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Taylor Swift <span class="peak">пик 1</span></div>
+                        <div class="artist">The Fate of Ophelia</div>
+                    </td>
+                    <td class="points">841</td>
+                </tr>
+
+                <!-- 9 -->
+                <tr class="track-item">
+                    <td class="position">9</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/basta.png" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/basta.mp3" alt="Баста">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Баста & Моя Мишель <span class="peak">пик 1</span></div>
+                        <div class="artist">Если я буду танцевать</div>
+                    </td>
+                    <td class="points">803</td>
+                </tr>
+
+                <!-- 10 -->
+                <tr class="track-item">
+                    <td class="position">10</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/partenope.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/partenope.mp3" alt="Merk & Kremont">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Merk & Kremont <span class="peak">пик 1</span></div>
+                        <div class="artist">PARTENOPE (feat. Serena Brancale & The Kolors)</div>
+                    </td>
+                    <td class="points">769</td>
+                </tr>
+
+                <!-- 11 -->
+                <tr class="track-item">
+                    <td class="position">11</td>
+                    <td>
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/70/7b/4e/707b4e4e-1e7d-d730-302c-a5e6456a6075/196873665474.jpg/316x316bb.webp" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/Dimension.Karen.Harding.-.Guardian.Angel.hitmos.mp3cut.net.mp3" alt="Dimension">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Dimension & Karen Harding <span class="peak">пик 2</span></div>
+                        <div class="artist">Guardian Angel</div>
+                    </td>
+                    <td class="points">734</td>
+                </tr>
+
+                <!-- 12 -->
+                <tr class="track-item">
+                    <td class="position">12</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/aspyer.higher.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/aspyer.bromance.mp3" alt="Aspyer">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Aspyer & BROMANCE <span class="peak">пик 1</span></div>
+                        <div class="artist">Higher</div>
+                    </td>
+                    <td class="points">701</td>
+                </tr>
+
+                <!-- 13 -->
+                <tr class="track-item">
+                    <td class="position">13</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/linda.lampenius.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/linda.lampenius.mp3" alt="Linda">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Linda Lampenius & Pete Parkkonen <span class="peak">пик 1</span></div>
+                        <div class="artist">Liekinheitin</div>
+                    </td>
+                    <td class="points">672</td>
+                </tr>
+
+                <!-- 14 -->
+                <tr class="track-item">
+                    <td class="position">14</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/mileo.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/mileo.mp3" alt="Mileo">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Mileo <span class="peak">пик 1</span></div>
+                        <div class="artist">Frankenstein</div>
+                    </td>
+                    <td class="points">641</td>
+                </tr>
+
+                <!-- 15 -->
+                <tr class="track-item">
+                    <td class="position">15</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/tchami.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/tchami.poo.bear.mp3" alt="Tchami">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Tchami & Poo Bear <span class="peak">пик 1</span></div>
+                        <div class="artist">cry for me</div>
+                    </td>
+                    <td class="points">612</td>
+                </tr>
+
+                <!-- 16 -->
+                <tr class="track-item">
+                    <td class="position">16</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/bausa.magnetic.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/bausa.magnetic.mp3" alt="Bausa">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">The Bausa <span class="peak">пик 1</span></div>
+                        <div class="artist">Magnetic</div>
+                    </td>
+                    <td class="points">584</td>
+                </tr>
+
+                <!-- 17 -->
+                <tr class="track-item">
+                    <td class="position">17</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/gordo.loco.loco.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/gordo.loco.loco.mp3" alt="GORDO">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">GORDO & Reiner Zonneveld <span class="peak">пик 1</span></div>
+                        <div class="artist">Loco Loco</div>
+                    </td>
+                    <td class="points">557</td>
+                </tr>
+
+                <!-- 18 -->
+                <tr class="track-item">
+                    <td class="position">18</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/carlita.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/carlita.mp3" alt="Carlita">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Carlita & SOFI TUKKER <span class="peak">пик 1</span></div>
+                        <div class="artist">Manhattan</div>
+                    </td>
+                    <td class="points">529</td>
+                </tr>
+
+                <!-- 19 -->
+                <tr class="track-item">
+                    <td class="position">19</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/john.summit.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/john.summit.absolutely.mp3" alt="John Summit">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">John Summit & Absolutely <span class="peak">пик 1</span></div>
+                        <div class="artist">DON'T BELIEVE IT</div>
+                    </td>
+                    <td class="points">501</td>
+                </tr>
+
+                <!-- 20 -->
+                <tr class="track-item">
+                    <td class="position">20</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/Alex.taros.alright.jpg" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/alright.alex.taros.mp3" alt="Alex Taros">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Alex Taros <span class="peak">пик 1</span></div>
+                        <div class="artist">Alright (House Work)</div>
+                    </td>
+                    <td class="points">478</td>
+                </tr>
+
+                <!-- 21 -->
+                <tr class="track-item">
+                    <td class="position">21</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/ella.langley.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/morgan.wallen.ella.langley.mp3" alt="Morgan Wallen">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Morgan Wallen & Ella Langley <span class="peak">пик 1</span></div>
+                        <div class="artist">I Can't Love You Anymore</div>
+                    </td>
+                    <td class="points">456</td>
+                </tr>
+
+                <!-- 22 -->
+                <tr class="track-item">
+                    <td class="position">22</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/calvin.harris.jazzy.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/calvin.harris.jazzy.mp3" alt="Calvin Harris">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Calvin Harris & Jazzy <span class="peak">пик 1</span></div>
+                        <div class="artist">Satisfy</div>
+                    </td>
+                    <td class="points">431</td>
+                </tr>
+
+                <!-- 23 -->
+                <tr class="track-item">
+                    <td class="position">23</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/hugel.movin.to.the.sun.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/hugel.movin.to.the.sun.mp3" alt="HUGEL">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">HUGEL & Imael Angel & Ultra Nate <span class="peak">пик 2</span></div>
+                        <div class="artist">Movin' To The Sun</div>
+                    </td>
+                    <td class="points">409</td>
+                </tr>
+
+                <!-- 24 -->
+                <tr class="track-item">
+                    <td class="position">24</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/Robyn.Talk.TO.Me.png" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/robyn.talk.to.me.mp3" alt="Robyn">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Robyn <span class="peak">пик 3</span></div>
+                        <div class="artist">Talk To Me</div>
+                    </td>
+                    <td class="points">387</td>
+                </tr>
+
+                <!-- 25 -->
+                <tr class="track-item">
+                    <td class="position">25</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/sal.da.vinci.png" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/sal.da.vinci.mp3" alt="Sal Da Vinci">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Sal Da Vinci <span class="peak">пик 1</span></div>
+                        <div class="artist">Per Sempre Si</div>
+                    </td>
+                    <td class="points">365</td>
+                </tr>
+
+                <!-- 26 -->
+                <tr class="track-item">
+                    <td class="position">26</td>
+                    <td>
+                        <img src="https://via.placeholder.com/65/1e40af/ffffff?text=FE" class="cover-img" alt="FEZZO">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">FEZZO <span class="peak">пик 3</span></div>
+                        <div class="artist">Kids</div>
+                    </td>
+                    <td class="points">348</td>
+                </tr>
+
+                <!-- 27 -->
+                <tr class="track-item">
+                    <td class="position">27</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/lyrig.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/lyriq.don.t.go.mad.mp3" alt="LYRIQ">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">LYRIQ <span class="peak">пик 1</span></div>
+                        <div class="artist">DON'T GO MAD</div>
+                    </td>
+                    <td class="points">332</td>
+                </tr>
+
+                <!-- 28 -->
+                <tr class="track-item">
+                    <td class="position">28</td>
+                    <td>
+                        <img src="https://via.placeholder.com/65/1e40af/ffffff?text=PRO" class="cover-img" alt="Prospa">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Prospa <span class="peak">пик 1</span></div>
+                        <div class="artist">Love Songs (feat. Kosmo Kint)</div>
+                    </td>
+                    <td class="points">315</td>
+                </tr>
+
+                <!-- 29 -->
+                <tr class="track-item">
+                    <td class="position">29</td>
+                    <td>
+                        <img src="https://cdn-images.dzcdn.net/images/cover/0733e2ba03767a583e35cafc0fee076c/1000x1000.jpg" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/Doja_Cat_-_Jealous_Type_79525686.mp3cut.net.mp3" alt="Doja Cat">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Doja Cat <span class="peak">пик 2</span></div>
+                        <div class="artist">Jealous Type</div>
+                    </td>
+                    <td class="points">298</td>
+                </tr>
+
+                <!-- 30 -->
+                <tr class="track-item">
+                    <td class="position">30</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/steve.aoki.heartless.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/steve.aoki.mp3" alt="Steve Aoki">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Steve Aoki & mia takarabe <span class="peak">пик 1</span></div>
+                        <div class="artist">Heartless</div>
+                    </td>
+                    <td class="points">284</td>
+                </tr>
+
+                <!-- 31 -->
+                <tr class="track-item">
+                    <td class="position">31</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/stryv.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/stryv.mp3" alt="Stryv">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Stryv <span class="peak">пик 1</span></div>
+                        <div class="artist">Patigo</div>
+                    </td>
+                    <td class="points">269</td>
+                </tr>
+
+                <!-- 32 -->
+                <tr class="track-item">
+                    <td class="position">32</td>
+                    <td>
+                        <img src="https://images.genius.com/9fe572005e814778ec82276c92cd66ad.800x800x1.webp" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/Haven_-_I_Run_feat_Kaitlin_Aragon_80287129.mp3cut.net.mp3" alt="HAVEN">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">HAVEN. feat. Kaitlin Aragon <span class="peak">пик 1</span></div>
+                        <div class="artist">I Run</div>
+                    </td>
+                    <td class="points">253</td>
+                </tr>
+
+                <!-- 33 -->
+                <tr class="track-item">
+                    <td class="position">33</td>
+                    <td>
+                        <img src="https://via.placeholder.com/65/1e40af/ffffff?text=ZV" class="cover-img" alt="Zvonkiy">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Zvonkiy <span class="peak">пик 1</span></div>
+                        <div class="artist">Нежность</div>
+                    </td>
+                    <td class="points">241</td>
+                </tr>
+
+                <!-- 34 -->
+                <tr class="track-item">
+                    <td class="position">34</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/karol.g.bby.wow.png" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/karol.g.mp3" alt="Karol G">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Karol G & Judeline & Rudowsky <span class="peak">пик 1</span></div>
+                        <div class="artist">Bby WOW</div>
+                    </td>
+                    <td class="points">228</td>
+                </tr>
+
+                <!-- 35 -->
+                <tr class="track-item">
+                    <td class="position">35</td>
+                    <td>
+                        <img src="https://via.placeholder.com/65/1e40af/ffffff?text=IOWA" class="cover-img" alt="IOWA">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">IOWA <span class="peak">пик 1</span></div>
+                        <div class="artist">Мы</div>
+                    </td>
+                    <td class="points">215</td>
+                </tr>
+
+                <!-- 36 -->
+                <tr class="track-item">
+                    <td class="position">36</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/madonna-danceteria.jpeg" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/madonna.danceteria.mp3" alt="Madonna">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Madonna <span class="peak">пик 1</span></div>
+                        <div class="artist">Danceteria</div>
+                    </td>
+                    <td class="points">203</td>
+                </tr>
+
+                <!-- 37 -->
+                <tr class="track-item">
+                    <td class="position">37</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/nick.schilder.cold.jpg" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/nick.shcilder.mp3" alt="Nick Schilder">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Nick Schilder <span class="peak">пик 2</span></div>
+                        <div class="artist">Cold</div>
+                    </td>
+                    <td class="points">191</td>
+                </tr>
+
+                <!-- 38 -->
+                <tr class="track-item">
+                    <td class="position">38</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/bogdan.medvedi.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/bogdan.medvedi.mp3" alt="Bogdan Medvedi">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Bogdan Medvedi <span class="peak">пик 3</span></div>
+                        <div class="artist">Broken Heart</div>
+                    </td>
+                    <td class="points">178</td>
+                </tr>
+
+                <!-- 39 -->
+                <tr class="track-item">
+                    <td class="position">39</td>
+                    <td>
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/06/fe/42/06fe424a-5dcc-58a5-925b-2261fbe79320/196873542416.jpg/840x840bb.webp" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/Tyla_-_CHANEL_80070599.mp3cut.net.mp3" alt="Tyla">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Tyla <span class="peak">пик 1</span></div>
+                        <div class="artist">CHANEL</div>
+                    </td>
+                    <td class="points">165</td>
+                </tr>
+
+                <!-- 40 -->
+                <tr class="track-item">
+                    <td class="position">40</td>
+                    <td>
+                        <img src="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/photo/axwell.bonn.jfif" class="cover-img" 
+                             data-audio="https://github.com/aleksteros6-collab/Chart-Watch-Listen/releases/download/audio/axwell.bonn.mp3" alt="Axwell">
+                        <audio class="audio-player" preload="auto"></audio>
+                    </td>
+                    <td>
+                        <div class="track">Axwell feat. Bonn <span class="peak">пик 1</span></div>
+                        <div class="artist">Whatever Turns You On</div>
+                    </td>
+                    <td class="points">152</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer">
+            Смотри и Слушай 2.0 • Итоговый чарт <span>2026</span> • С Новым годом!
+        </div>
+    </div>
+
+<script>
+    // Снег
+    function createSnowflakes() {
+        const symbols = ['❄', '❅', '❆', '•'];
+        for (let i = 0; i < 45; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.animationDuration = (Math.random() * 8 + 6) + 's';
+            flake.style.animationDelay = (Math.random() * 5) + 's';
+            flake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+            flake.style.opacity = Math.random() * 0.6 + 0.3;
+            document.body.appendChild(flake);
+        }
+    }
+    createSnowflakes();
+
+    // Аудио
+    let currentAudio = null;
+    document.querySelectorAll('.cover-img').forEach(cover => {
+        cover.addEventListener('click', function () {
+            const audioUrl = this.getAttribute('data-audio');
+            if (!audioUrl) return;
+            const audio = this.nextElementSibling;
+
+            if (currentAudio && currentAudio !== audio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+                document.querySelectorAll('.cover-img').forEach(img => {
+                    img.style.border = 'none';
+                    img.style.opacity = '1';
+                });
+            }
+
+            if (audio.paused) {
+                audio.src = audioUrl;
+                audio.play().catch(() => {});
+                this.style.border = '2px solid #60a5fa';
+                this.style.opacity = '0.85';
+                currentAudio = audio;
+            } else {
+                audio.pause();
+                audio.currentTime = 0;
+                this.style.border = 'none';
+                this.style.opacity = '1';
+                currentAudio = null;
+            }
+
+            audio.onended = () => {
+                this.style.border = 'none';
+                this.style.opacity = '1';
+                currentAudio = null;
+            };
+        });
+    });
+</script>
+</body>
+</html>

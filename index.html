@@ -7,221 +7,224 @@
     <title>Alex Taros | Музыка, чарты, вселенная</title>
     <meta name="description" content="Alex Taros — электронная музыка, авторские чарты и вымышленная вселенная Taros Media. Смотри и слушай.">
     <style>
-        /* ---------- RESET & BASE ---------- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background: #0b0a0c;
+            background: linear-gradient(160deg, #0b0a0c 0%, #12101a 40%, #0d1b2a 100%);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
             color: #e6e3dc;
-            line-height: 1.4;
-            scroll-behavior: smooth;
+            line-height: 1.45;
+            min-height: 100vh;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1180px;
             margin: 0 auto;
-            padding: 2rem 1.5rem;
+            padding: 2rem 1.4rem 4rem;
         }
 
-        /* ---------- HEADER ---------- */
+        /* Header */
         .site-header {
             text-align: center;
-            border-bottom: 1px solid #2a2725;
-            padding-bottom: 2rem;
-            margin-bottom: 2rem;
+            padding: 2.5rem 0 2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
         }
-
+        .site-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 120px; height: 2px;
+            background: linear-gradient(90deg, transparent, #60a5fa, transparent);
+        }
         .logo {
-            font-size: 2.8rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #f2eee9 0%, #c0b7a8 100%);
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #f2eee9 10%, #93c5fd 50%, #c4b5fd 90%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
         }
-
         .tagline {
             color: #9c9286;
             font-size: 0.9rem;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
             text-transform: uppercase;
-            font-weight: 400;
         }
 
-        /* ---------- MENU ---------- */
+        /* Menu */
         .menu {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 0.2rem 0.4rem;
-            margin-bottom: 2rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid #2a2725;
+            gap: 0.35rem;
+            margin-bottom: 2.2rem;
+            padding: 0.6rem;
+            background: rgba(20, 18, 25, 0.6);
+            border-radius: 50px;
+            border: 1px solid #2a2725;
         }
-
         .menu-item {
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
             background: transparent;
             border: none;
-            padding: 0.45rem 1rem;
-            font-size: 0.85rem;
+            padding: 0.55rem 1.15rem;
+            font-size: 0.88rem;
             font-weight: 500;
             color: #9c9286;
             cursor: pointer;
             border-radius: 40px;
             transition: all 0.2s ease;
             font-family: inherit;
-            text-decoration: none;
-            position: relative;
-            white-space: nowrap;
         }
-
         .menu-item:hover {
             color: #e6e3dc;
-            background: #1f1c1a;
+            background: rgba(96, 165, 250, 0.12);
         }
-
         .menu-item.active {
-            background: #2a2725;
-            color: #f2eee9;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
         }
 
-        .menu-divider {
-            width: 1px;
-            background: #2a2725;
-            margin: 0.2rem;
-        }
-
-        @media (max-width: 600px) {
-            .menu {
-                gap: 0.1rem 0.2rem;
-            }
-            .menu-divider { display: none; }
-            .menu-item {
-                padding: 0.35rem 0.75rem;
-                font-size: 0.75rem;
-            }
-        }
-
-        /* ---------- PANELS ---------- */
-        .tab-panel {
-            display: none;
-            animation: fade 0.25s ease;
-        }
-
+        /* Panels */
+        .tab-panel { display: none; animation: fade 0.3s ease; }
         .tab-panel.active-panel { display: block; }
-
         @keyframes fade {
-            from { opacity: 0; transform: translateY(6px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ---------- CARDS, LISTS ---------- */
+        /* Cards */
         .grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.8rem;
-            margin: 2rem 0;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.8rem 0;
         }
-
         .card {
-            background: #12100e;
-            border-radius: 24px;
-            padding: 1.5rem;
-            border: 1px solid #26221f;
-            transition: all 0.2s;
+            background: linear-gradient(145deg, #14121a, #1a1822);
+            border-radius: 20px;
+            padding: 1.6rem;
+            border: 1px solid #2a2725;
+            transition: all 0.25s;
+            position: relative;
+            overflow: hidden;
         }
-
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            opacity: 0;
+            transition: 0.25s;
+        }
         .card:hover {
-            border-color: #4a3e34;
-            transform: translateY(-3px);
+            border-color: #3b82f6;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.15);
         }
-
+        .card:hover::before { opacity: 1; }
         .card h3 {
-            font-size: 1.4rem;
-            font-weight: 500;
-            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
             color: #f2eee9;
         }
-
         .card p {
             color: #b1a692;
-            font-size: 0.9rem;
-            margin-bottom: 1.2rem;
-            line-height: 1.4;
+            font-size: 0.92rem;
+            margin-bottom: 1.1rem;
+            line-height: 1.45;
         }
-
         .btn-sm {
-            background: #2a2725;
-            color: #e6e3dc;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
             text-decoration: none;
-            padding: 0.4rem 1rem;
+            padding: 0.45rem 1.1rem;
             border-radius: 40px;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             display: inline-block;
             transition: 0.2s;
             border: none;
             cursor: pointer;
-            font-family: inherit;
+            font-weight: 500;
+            margin-right: 0.4rem;
+            margin-bottom: 0.35rem;
         }
-
         .btn-sm:hover {
-            background: #4a3e34;
+            background: linear-gradient(135deg, #2563eb, #60a5fa);
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #3b82f6;
+            color: #93c5fd;
+        }
+        .btn-outline:hover {
+            background: rgba(59, 130, 246, 0.15);
             color: white;
         }
 
-        .episode-list {
+        /* Year-end highlight card */
+        .year-card {
+            background: linear-gradient(145deg, #1e1b2e, #1a2744);
+            border: 1px solid #3b82f6;
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.12);
+        }
+        .year-card h3 {
+            background: linear-gradient(90deg, #60a5fa, #c4b5fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Scrollable list */
+        .scrollable-list {
+            max-height: 420px;
+            overflow-y: auto;
+            margin: 1rem 0;
+            border: 1px solid #2a2725;
+            border-radius: 16px;
+            padding: 0.6rem;
             list-style: none;
-            margin-top: 1rem;
+            background: rgba(15, 13, 20, 0.5);
+            scrollbar-width: thin;
+            scrollbar-color: #3b82f6 #12100e;
         }
-
-        .episode-list li {
-            margin-bottom: 0.8rem;
-            border-bottom: 1px dashed #2a2725;
-            padding-bottom: 0.6rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
+        .scrollable-list::-webkit-scrollbar { width: 7px; }
+        .scrollable-list::-webkit-scrollbar-track { background: #12100e; border-radius: 8px; }
+        .scrollable-list::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 8px;
         }
-
-        .universe-block {
-            background: #0e0c0a;
-            border-radius: 24px;
-            padding: 1.8rem;
-            margin: 2rem 0;
-            border-left: 4px solid #b87c4f;
-        }
-
-        .links-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin: 2rem 0 1rem;
-        }
-
-        .social-link {
-            background: #1e1b18;
-            padding: 0.5rem 1rem;
-            border-radius: 40px;
-            color: #cbc1b2;
+        .scrollable-list .menu-link {
+            display: block;
+            padding: 0.45rem 0.9rem;
+            color: #c5bdb0;
             text-decoration: none;
-            font-size: 0.85rem;
-            transition: 0.2s;
+            border-radius: 10px;
+            transition: 0.15s;
+            font-size: 0.9rem;
+        }
+        .scrollable-list .menu-link:hover {
+            background: rgba(59, 130, 246, 0.15);
+            color: #f2eee9;
+        }
+        .scrollable-list .menu-link.current {
+            background: rgba(59, 130, 246, 0.2);
+            border-left: 3px solid #60a5fa;
+            color: #93c5fd;
         }
 
-        .social-link:hover {
-            background: #3e332a;
-            color: white;
+        .section-title {
+            font-weight: 500;
+            margin: 1.8rem 0 0.8rem;
+            font-size: 1.15rem;
+            color: #e6e3dc;
         }
 
         footer {
@@ -229,301 +232,189 @@
             margin-top: 4rem;
             padding-top: 2rem;
             border-top: 1px solid #2a2725;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             color: #6b5f51;
         }
 
-        /* ---------- ПРОКРУЧИВАЕМЫЙ СПИСОК ---------- */
-        .scrollable-list {
-            max-height: 360px;
-            overflow-y: auto;
-            margin: 1rem 0;
-            border: 1px solid #2a2725;
-            border-radius: 16px;
-            padding: 0.5rem;
-            list-style: none;
-            /* стилизация скроллбара под тему */
-            scrollbar-width: thin;
-            scrollbar-color: #4a3e34 #12100e;
-        }
-        .scrollable-list::-webkit-scrollbar { width: 8px; }
-        .scrollable-list::-webkit-scrollbar-track { background: #12100e; border-radius: 8px; }
-        .scrollable-list::-webkit-scrollbar-thumb {
-            background: #3e332a;
-            border-radius: 8px;
-            border: 2px solid #12100e;
-        }
-        .scrollable-list::-webkit-scrollbar-thumb:hover { background: #5a4a3c; }
-
-        .scrollable-list li { list-style: none; }
-
-        .scrollable-list .menu-link {
-            display: block;
-            padding: 0.4rem 0.8rem;
-            color: #e6e3dc;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: 0.15s;
-            font-size: 0.9rem;
-        }
-
-        .scrollable-list .menu-link:hover {
-            background: #1f1c1a;
-            color: #f2eee9;
-        }
-
-        .scrollable-list .menu-link.current {
-            background: #1f1c1a;
-            border-left: 3px solid #b87c4f;
-            color: #f2eee9;
-        }
-
-        .episode-date {
-            font-size: 0.75rem;
-            color: #7c6e5f;
-        }
-
-        /* ---------- RESPONSIVE ---------- */
         @media (max-width: 700px) {
-            .container { padding: 1.5rem; }
-            .logo { font-size: 2rem; }
+            .logo { font-size: 2.2rem; }
+            .menu { border-radius: 20px; }
+            .menu-item { padding: 0.45rem 0.9rem; font-size: 0.8rem; }
         }
     </style>
 </head>
 <body>
+<div class="container">
 
-    <div class="container">
-
-        <!-- HEADER -->
-        <div class="site-header">
-            <div class="logo">ALEX TAROS</div>
-            <div class="tagline">электронная музыка · чарты · вселенная Taros Media</div>
-        </div>
-
-        <!-- MENU -->
-        <nav class="menu">
-            <button class="menu-item active" data-tab="tab1">🎧 Смотри и Слушай 2.0</button>
-            <span class="menu-divider"></span>
-            <button class="menu-item" data-tab="tab2">🕺 TAROS DANCE CHART</button>
-            <span class="menu-divider"></span>
-            <button class="menu-item" data-tab="tab3">🌌 Taros Media (Вселенная)</button>
-            <span class="menu-divider"></span>
-            <button class="menu-item" data-tab="tab4">📻 Новинки & Плейлисты</button>
-        </nav>
-
-        <!-- ПАНЕЛЬ 1 -->
-        <div id="tab1" class="tab-panel active-panel">
-            <h2 style="font-weight: 400; margin-bottom: 0.5rem;">Смотри и Слушай 2.0</h2>
-            <p style="color:#b1a692; margin-bottom: 1rem;">Авторский формат: видео-чарт, где электронная музыка встречается с визуальной эстетикой.</p>
-
-            <div class="grid-2">
-                <div class="card">
-                    <h3>Итоговый чарт "Смотри и Слушай" - 2026</h3>
-                    <a href="ChartSIS-2026.html" class="btn-sm">Итоговый чарт Смотри и Слушай 2026!</a>
-                    <a href="ChartSIS-2026-vote.html" class="btn-sm">Голосуй за лучший хит 2026!</a>
-                </div>
-                <div class="card">
-                    <h3>Анонс</h3>
-                    <p>Выпуск #15: специальный гостевой микс + визуальный ряд от Taros Media.</p>
-                    <span class="btn-sm" style="background:#2a2725; cursor:default;">Скоро</span>
-                </div>
-            </div>
-
-            <h3 style="margin-top: 1rem;">Архив выпусков (Смотри и Слушай 2.0)</h3>
-            <ul class="scrollable-list">
-                <li><a href="index.html" class="menu-link">Главная</a></li>
-                <li><a href="ChartSiS-3-2026.html" class="menu-link">ChartSiS#3(2026)</a></li>
-                <li><a href="ChartSiS-4-2026.html" class="menu-link">ChartSiS#4(2026)</a></li>
-                <li><a href="ChartSiS-5-2026.html" class="menu-link">ChartSiS#5(2026)</a></li>
-                <li><a href="ChartSiS-6-2026.html" class="menu-link">ChartSiS#6(2026)</a></li>
-                <li><a href="ChartSiS-7-2026.html" class="menu-link">ChartSiS#7(2026)</a></li>
-                <li><a href="ChartSiS-8-2026.html" class="menu-link">ChartSiS#8(2026)</a></li>
-                <li><a href="ChartSiS-9-2026.html" class="menu-link">ChartSiS#9(2026)</a></li>
-                <li><a href="ChartSiS-10-2026.html" class="menu-link">ChartSiS#10(2026)</a></li>
-                <li><a href="ChartSiS-11-2026.html" class="menu-link">ChartSiS#11(2026)</a></li>
-                <li><a href="ChartSiS-12-2026.html" class="menu-link">ChartSiS#12(2026)</a></li>
-                <li><a href="ChartSiS-13-2026.html" class="menu-link">ChartSiS#13(2026)</a></li>
-                <li><a href="ChartSiS-14-2026.html" class="menu-link">ChartSiS#14(2026)</a></li>
-                <li><a href="ChartSiS-15-2026.html" class="menu-link">ChartSiS#15(2026)</a></li>
-                <li><a href="ChartSiS-16-2026.html" class="menu-link">ChartSiS#16(2026)</a></li>
-                <li><a href="ChartSiS-17-2026.html" class="menu-link">ChartSiS#17(2026)</a></li>
-                <li><a href="ChartSiS-18-2026.html" class="menu-link">ChartSiS#18(2026)</a></li>
-                <li><a href="ChartSiS-19-2026.html" class="menu-link">ChartSiS#19(2026)</a></li>
-                <li><a href="ChartSiS-20-2026.html" class="menu-link">ChartSiS#20(2026)</a></li>
-            </ul>
-            <a href="/watch-listen/archive" class="btn-sm" style="margin-top: 0.5rem;">📂 Весь архив →</a>
-        </div>
-
-        <!-- ПАНЕЛЬ 2 -->
-        <div id="tab2" class="tab-panel">
-            <h2 style="font-weight: 400;">TAROS DANCE CHART</h2>
-            <p style="color:#b1a692; margin-bottom: 1rem;">Танцевальная энергия, актуальный отбор треков для диджеев и танцпола.</p>
-
-            <div class="card" style="margin-bottom: 1.5rem;">
-                <h3>Свежий выпуск</h3>
-                <p>TAROS DANCE CHART #208 — 05.02.2026. Discip держит первое место, John Summit и Benny Benassi врываются в топ-3.</p>
-                <a href="TDC-208.html" class="btn-sm">Открыть выпуск #208 →</a>
-            </div>
-
-            <h3>Архив выпусков TAROS DANCE CHART</h3>
-            <ul class="scrollable-list">
-                <li><a href="index.html" class="menu-link">Главная</a></li>
-                <li><a href="TDC-208.html" class="menu-link current">TAROS DANCE CHART #208 (05.02.2026)</a></li>
-                <li><a href="TDC-209.html" class="menu-link">TAROS DANCE CHART #209 (12.02.2026)</a></li>
-                <li><a href="TDC-210.html" class="menu-link">TAROS DANCE CHART #210 (19.02.2026)</a></li>
-                <li><a href="TDC-211.html" class="menu-link">TAROS DANCE CHART #211 (26.02.2026)</a></li>
-                <li><a href="TDC-212.html" class="menu-link">TAROS DANCE CHART #212 (05.03.2026)</a></li>
-                <li><a href="TDC-213.html" class="menu-link">TAROS DANCE CHART #213 (12.03.2026)</a></li>
-                <li><a href="TDC-214.html" class="menu-link">TAROS DANCE CHART #214 (19.03.2026)</a></li>
-                <li><a href="TDC-215.html" class="menu-link">TAROS DANCE CHART #215 (26.03.2026)</a></li>
-                <li><a href="TDC-216.html" class="menu-link">TAROS DANCE CHART #216 (02.04.2026)</a></li>
-                <li><a href="TDC-217.html" class="menu-link">TAROS DANCE CHART #217 (09.04.2026)</a></li>
-                <li><a href="TDC-218.html" class="menu-link">TAROS DANCE CHART #218 (16.04.2026)</a></li>
-                <li><a href="TDC-219.html" class="menu-link">TAROS DANCE CHART #219 (23.04.2026)</a></li>
-                <li><a href="TDC-220.html" class="menu-link">TAROS DANCE CHART #220 (30.04.2026)</a></li>
-                <li><a href="TDC-221.html" class="menu-link">TAROS DANCE CHART #221 (07.05.2026)</a></li>
-                <li><a href="TDC-222.html" class="menu-link">TAROS DANCE CHART #222 (14.05.2026)</a></li>
-                <li><a href="TDC-223.html" class="menu-link">TAROS DANCE CHART #223 (21.05.2026)</a></li>
-                <li><a href="TDC-224.html" class="menu-link">TAROS DANCE CHART #224 (28.05.2026)</a></li>
-                <li><a href="TDC-225.html" class="menu-link">TAROS DANCE CHART #225 (04.06.2026)</a></li>
-                <li><a href="TDC-226.html" class="menu-link">TAROS DANCE CHART #226 (11.06.2026)</a></li>
-                <li><a href="TDC-227.html" class="menu-link">TAROS DANCE CHART #227 (18.06.2026)</a></li>
-                <li><a href="TDC-228.html" class="menu-link">TAROS DANCE CHART #228 (25.06.2026)</a></li>
-                <li><a href="TDC-229.html" class="menu-link">TAROS DANCE CHART #229 (02.07.2026)</a></li>
-                <li><a href="TDC-230.html" class="menu-link">TAROS DANCE CHART #230 (09.07.2026)</a></li>
-                <li><a href="TDC-231.html" class="menu-link">TAROS DANCE CHART #231 (16.07.2026)</a></li>
-                <li><a href="TDC-232.html" class="menu-link">TAROS DANCE CHART #232 (23.07.2026)</a></li>
-                <li><a href="TDC-233.html" class="menu-link">TAROS DANCE CHART #233 (30.07.2026)</a></li>
-                <li><a href="TDC-234.html" class="menu-link">TAROS DANCE CHART #234 (06.08.2026)</a></li>
-                <li><a href="TDC-235.html" class="menu-link">TAROS DANCE CHART #235 (13.08.2026)</a></li>
-                <li><a href="TDC-236.html" class="menu-link">TAROS DANCE CHART #236 (20.08.2026)</a></li>
-                <li><a href="TDC-237.html" class="menu-link">TAROS DANCE CHART #237 (27.08.2026)</a></li>
-                <li><a href="TDC-238.html" class="menu-link">TAROS DANCE CHART #238 (03.09.2026)</a></li>
-                <li><a href="TDC-239.html" class="menu-link">TAROS DANCE CHART #239 (10.09.2026)</a></li>
-                <li><a href="TDC-240.html" class="menu-link">TAROS DANCE CHART #240 (17.09.2026)</a></li>
-                <li><a href="TDC-241.html" class="menu-link">TAROS DANCE CHART #241 (24.09.2026)</a></li>
-                <li><a href="TDC-242.html" class="menu-link">TAROS DANCE CHART #242 (01.10.2026)</a></li>
-                <li><a href="TDC-243.html" class="menu-link">TAROS DANCE CHART #243 (08.10.2026)</a></li>
-                <li><a href="TDC-244.html" class="menu-link">TAROS DANCE CHART #244 (15.10.2026)</a></li>
-                <li><a href="TDC-245.html" class="menu-link">TAROS DANCE CHART #245 (22.10.2026)</a></li>
-                <li><a href="TDC-246.html" class="menu-link">TAROS DANCE CHART #246 (29.10.2026)</a></li>
-                <li><a href="TDC-247.html" class="menu-link">TAROS DANCE CHART #247 (05.11.2026)</a></li>
-                <li><a href="TDC-248.html" class="menu-link">TAROS DANCE CHART #248 (12.11.2026)</a></li>
-                <li><a href="TDC-249.html" class="menu-link">TAROS DANCE CHART #249 (19.11.2026)</a></li>
-                <li><a href="TDC-250.html" class="menu-link">TAROS DANCE CHART #250 (26.11.2026)</a></li>
-            </ul>
-            <a href="#" class="btn-sm">📀 Полный архив TAROS DANCE CHART →</a>
-        </div>
-
-        <!-- ПАНЕЛЬ 3 -->
-        <div id="tab3" class="tab-panel">
-            <div class="universe-block">
-                <h2 style="margin-bottom: 0.5rem;">🌌 Taros Media</h2>
-                <p style="margin-bottom: 1.2rem;">Вымышленная вселенная, где переплетаются музыка, мифы и технологии. Здесь я создаю хроники миров, персонажей и звуковых ландшафтов.</p>
-                <p>⚡ Основная идея: музыка как портал между реальностями. Каждый чарт — это глава. Каждый трек — артефакт.</p>
-                <p style="margin-top: 1rem; font-style: italic;">«Taros Media — это моя лаборатория. Здесь звук становится историей».</p>
-            </div>
-            <div class="grid-2">
-                <div class="card">
-                    <h3>Ключевой проект</h3>
-                    <p>«Хроники Алекса Т.Р.» — короткие рассказы + звуковой ряд.</p>
-                    <a href="agent15.html" class="btn-sm">Агент 15</a>
-                    <a href="agitator.html" class="btn-sm">Агитатор</a>
-                    <a href="ambal.html" class="btn-sm">Амбал</a>
-                    <a href="Android.html" class="btn-sm">Андроид</a>
-                    <a href="bystrin.html" class="btn-sm">Быстрин</a>
-                    <a href="geomega.html" class="btn-sm">Геомега</a>
-                    <a href="grin.html" class="btn-sm">Грин</a>
-                    <a href="thesun.html" class="btn-sm">Елена Солнцева</a>
-                    <a href="Cybermonk.html" class="btn-sm">Кибермонах</a>
-                    <a href="whip.html" class="btn-sm">Кнут</a>
-                    <a href="icefighter.html" class="btn-sm">Ледяной Борец</a>
-                    <a href="plasma.html" class="btn-sm">Плазма</a>
-                    <a href="chaos.html" class="btn-sm">Хаос</a>
-                </div>
-                <div class="card">
-                    <h3>Визуальная эстетика</h3>
-                    <p>Арты, персонажи, маскот вселенной — вдохновение rugged vintage и северной мифологией.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- ПАНЕЛЬ 4 -->
-        <div id="tab4" class="tab-panel">
-            <h2 style="font-weight: 400;">Новинки музыки</h2>
-            <div class="grid-2">
-                <div class="card">
-                    <h3>Недавний релиз</h3>
-                    <p>Alex Taros — «Northern Lights» (Melodic techno / 2025). Уже на площадках.</p>
-                    <a href="#" class="btn-sm">Слушать на Яндекс Музыке</a>
-                </div>
-                <div class="card">
-                    <h3>Скоро</h3>
-                    <p>Сингл «Frost & Echo» — премьера на лейбле в июле 2025.</p>
-                    <a href="#" class="btn-sm">Предзаказ / Presave</a>
-                </div>
-            </div>
-
-            <h3>🎧 Избранные плейлисты от Alex Taros</h3>
-            <ul class="episode-list">
-                <li><span>Плейлист «Меланхоличный транс для работы»</span> <a href="#" class="btn-sm" style="padding:0.2rem 0.8rem;">Открыть</a></li>
-                <li><span>Плейлист «Энергия утра» (tech house / deep)</span> <a href="#" class="btn-sm" style="padding:0.2rem 0.8rem;">Открыть</a></li>
-                <li><span>Плейлист «Саундтрек вселенной Taros Media»</span> <a href="#" class="btn-sm" style="padding:0.2rem 0.8rem;">Открыть</a></li>
-            </ul>
-
-            <h3 style="margin-top: 2rem;">⚡ Ещё источники и соцсети</h3>
-            <div class="links-row">
-                <a href="#" class="social-link">Telegram-канал</a>
-                <a href="#" class="social-link">VK Музыка</a>
-                <a href="#" class="social-link">YouTube / Чарты</a>
-                <a href="#" class="social-link">Яндекс Музыка</a>
-                <a href="#" class="social-link">Spotify</a>
-                <a href="#" class="social-link">Boosty (поддержка)</a>
-            </div>
-            <p style="margin-top: 1rem;">Все релизы, чарты и новости — в одном месте. Следи за обновлениями.</p>
-        </div>
-
-        <!-- НИЖНИЙ БЛОК -->
-        <div style="margin: 3rem 0 1rem; text-align: center;">
-            <p style="margin-bottom: 1rem;">Alex Taros — электронная музыка, чарты, вселенная. Основано в 2025.</p>
-            <div class="links-row" style="justify-content: center;">
-                <a href="#" class="social-link">Сотрудничество</a>
-                <a href="#" class="social-link">Поддержать проект</a>
-                <a href="#" class="social-link">Telegram</a>
-            </div>
-        </div>
-
-        <footer>
-            <p>© Alex Taros / Taros Media. Все права на музыкальные чарты и вымышленную вселенную защищены.</p>
-        </footer>
-
+    <div class="site-header">
+        <div class="logo">ALEX TAROS</div>
+        <div class="tagline">электронная музыка · чарты · вселенная Taros Media</div>
     </div>
 
-    <script>
-        // Механика вкладок
-        const menuItems = document.querySelectorAll('.menu-item');
-        const panels = document.querySelectorAll('.tab-panel');
+    <nav class="menu">
+        <button class="menu-item active" data-tab="tab1">🎧 Смотри и Слушай 2.0</button>
+        <button class="menu-item" data-tab="tab2">🕺 TAROS DANCE CHART</button>
+        <button class="menu-item" data-tab="tab3">🌌 Taros Media</button>
+        <button class="menu-item" data-tab="tab4">📻 Новинки</button>
+    </nav>
 
-        function switchTab(tabId) {
-            panels.forEach(p => p.classList.remove('active-panel'));
-            const activePanel = document.getElementById(tabId);
-            if (activePanel) activePanel.classList.add('active-panel');
+    <!-- TAB 1: Смотри и Слушай -->
+    <div id="tab1" class="tab-panel active-panel">
+        <h2 style="font-weight: 500; margin-bottom: 0.4rem;">Смотри и Слушай 2.0</h2>
+        <p style="color:#b1a692; margin-bottom: 1.4rem;">Авторский формат: видео-чарт, где электронная музыка встречается с визуальной эстетикой.</p>
 
-            menuItems.forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.getAttribute('data-tab') === tabId) {
-                    btn.classList.add('active');
-                }
-            });
-        }
+        <div class="grid-2">
+            <!-- Главная карточка итогов -->
+            <div class="card year-card">
+                <h3>🏆 Итоговый чарт 2026</h3>
+                <p>40 лучших треков года по сумме очков. Полный рейтинг с обложками и прослушиванием.</p>
+                <a href="ChartSIS-2026.html" class="btn-sm">Открыть итоговый чарт →</a>
+                <a href="ChartSIS-2026-vote.html" class="btn-sm btn-outline">Голосовать за хит года</a>
+            </div>
 
+            <div class="card">
+                <h3>Последний выпуск</h3>
+                <p>Выпуск #50 — 19 декабря 2026. Karol G на первом месте, новые треки и сильные движения.</p>
+                <a href="ChartSiS-50-2026.html" class="btn-sm">Смотреть #50 →</a>
+            </div>
+        </div>
+
+        <h3 class="section-title">Архив всех выпусков 2026 (1–50)</h3>
+        <ul class="scrollable-list">
+            <li><a href="ChartSiS-1-2026.html" class="menu-link">ChartSiS #1 (2026)</a></li>
+            <li><a href="ChartSiS-2-2026.html" class="menu-link">ChartSiS #2 (2026)</a></li>
+            <li><a href="ChartSiS-3-2026.html" class="menu-link">ChartSiS #3 (2026)</a></li>
+            <li><a href="ChartSiS-4-2026.html" class="menu-link">ChartSiS #4 (2026)</a></li>
+            <li><a href="ChartSiS-5-2026.html" class="menu-link">ChartSiS #5 (2026)</a></li>
+            <li><a href="ChartSiS-6-2026.html" class="menu-link">ChartSiS #6 (2026)</a></li>
+            <li><a href="ChartSiS-7-2026.html" class="menu-link">ChartSiS #7 (2026)</a></li>
+            <li><a href="ChartSiS-8-2026.html" class="menu-link">ChartSiS #8 (2026)</a></li>
+            <li><a href="ChartSiS-9-2026.html" class="menu-link">ChartSiS #9 (2026)</a></li>
+            <li><a href="ChartSiS-10-2026.html" class="menu-link">ChartSiS #10 (2026)</a></li>
+            <li><a href="ChartSiS-11-2026.html" class="menu-link">ChartSiS #11 (2026)</a></li>
+            <li><a href="ChartSiS-12-2026.html" class="menu-link">ChartSiS #12 (2026)</a></li>
+            <li><a href="ChartSiS-13-2026.html" class="menu-link">ChartSiS #13 (2026)</a></li>
+            <li><a href="ChartSiS-14-2026.html" class="menu-link">ChartSiS #14 (2026)</a></li>
+            <li><a href="ChartSiS-15-2026.html" class="menu-link">ChartSiS #15 (2026)</a></li>
+            <li><a href="ChartSiS-16-2026.html" class="menu-link">ChartSiS #16 (2026)</a></li>
+            <li><a href="ChartSiS-17-2026.html" class="menu-link">ChartSiS #17 (2026)</a></li>
+            <li><a href="ChartSiS-18-2026.html" class="menu-link">ChartSiS #18 (2026)</a></li>
+            <li><a href="ChartSiS-19-2026.html" class="menu-link">ChartSiS #19 (2026)</a></li>
+            <li><a href="ChartSiS-20-2026.html" class="menu-link">ChartSiS #20 (2026)</a></li>
+            <li><a href="ChartSiS-21-2026.html" class="menu-link">ChartSiS #21 (2026)</a></li>
+            <li><a href="ChartSiS-22-2026.html" class="menu-link">ChartSiS #22 (2026)</a></li>
+            <li><a href="ChartSiS-23-2026.html" class="menu-link">ChartSiS #23 (2026)</a></li>
+            <li><a href="ChartSiS-24-2026.html" class="menu-link">ChartSiS #24 (2026)</a></li>
+            <li><a href="ChartSiS-25-2026.html" class="menu-link">ChartSiS #25 (2026)</a></li>
+            <li><a href="ChartSiS-26-2026.html" class="menu-link">ChartSiS #26 (2026)</a></li>
+            <li><a href="ChartSiS-27-2026.html" class="menu-link">ChartSiS #27 (2026)</a></li>
+            <li><a href="ChartSiS-28-2026.html" class="menu-link">ChartSiS #28 (2026)</a></li>
+            <li><a href="ChartSiS-29-2026.html" class="menu-link">ChartSiS #29 (2026)</a></li>
+            <li><a href="ChartSiS-30-2026.html" class="menu-link">ChartSiS #30 (2026)</a></li>
+            <li><a href="ChartSiS-31-2026.html" class="menu-link">ChartSiS #31 (2026)</a></li>
+            <li><a href="ChartSiS-32-2026.html" class="menu-link">ChartSiS #32 (2026)</a></li>
+            <li><a href="ChartSiS-33-2026.html" class="menu-link">ChartSiS #33 (2026)</a></li>
+            <li><a href="ChartSiS-34-2026.html" class="menu-link">ChartSiS #34 (2026)</a></li>
+            <li><a href="ChartSiS-35-2026.html" class="menu-link">ChartSiS #35 (2026)</a></li>
+            <li><a href="ChartSiS-36-2026.html" class="menu-link">ChartSiS #36 (2026)</a></li>
+            <li><a href="ChartSiS-37-2026.html" class="menu-link">ChartSiS #37 (2026)</a></li>
+            <li><a href="ChartSiS-38-2026.html" class="menu-link">ChartSiS #38 (2026)</a></li>
+            <li><a href="ChartSiS-39-2026.html" class="menu-link">ChartSiS #39 (2026)</a></li>
+            <li><a href="ChartSiS-40-2026.html" class="menu-link">ChartSiS #40 (2026)</a></li>
+            <li><a href="ChartSiS-41-2026.html" class="menu-link">ChartSiS #41 (2026)</a></li>
+            <li><a href="ChartSiS-42-2026.html" class="menu-link">ChartSiS #42 (2026)</a></li>
+            <li><a href="ChartSiS-43-2026.html" class="menu-link">ChartSiS #43 (2026)</a></li>
+            <li><a href="ChartSiS-44-2026.html" class="menu-link">ChartSiS #44 (2026)</a></li>
+            <li><a href="ChartSiS-45-2026.html" class="menu-link">ChartSiS #45 (2026)</a></li>
+            <li><a href="ChartSiS-46-2026.html" class="menu-link">ChartSiS #46 (2026)</a></li>
+            <li><a href="ChartSiS-47-2026.html" class="menu-link">ChartSiS #47 (2026)</a></li>
+            <li><a href="ChartSiS-48-2026.html" class="menu-link">ChartSiS #48 (2026)</a></li>
+            <li><a href="ChartSiS-49-2026.html" class="menu-link">ChartSiS #49 (2026)</a></li>
+            <li><a href="ChartSiS-50-2026.html" class="menu-link current">ChartSiS #50 (2026) — последний</a></li>
+        </ul>
+    </div>
+
+    <!-- TAB 2: TAROS DANCE CHART -->
+    <div id="tab2" class="tab-panel">
+        <h2 style="font-weight: 500;">TAROS DANCE CHART</h2>
+        <p style="color:#b1a692; margin-bottom: 1.4rem;">Танцевальная энергия и актуальный отбор для диджеев.</p>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <h3>Свежий выпуск</h3>
+            <p>TAROS DANCE CHART #208 — 05.02.2026</p>
+            <a href="TDC-208.html" class="btn-sm">Открыть выпуск →</a>
+        </div>
+
+        <h3 class="section-title">Архив TAROS DANCE CHART</h3>
+        <ul class="scrollable-list">
+            <li><a href="TDC-208.html" class="menu-link current">#208 (05.02.2026)</a></li>
+            <li><a href="TDC-209.html" class="menu-link">#209 (12.02.2026)</a></li>
+            <li><a href="TDC-210.html" class="menu-link">#210 (19.02.2026)</a></li>
+            <!-- ... остальные можно добавить по аналогии -->
+        </ul>
+    </div>
+
+    <!-- TAB 3 -->
+    <div id="tab3" class="tab-panel">
+        <div class="card" style="border-left: 4px solid #8b5cf6; margin-bottom: 1.5rem;">
+            <h2 style="margin-bottom: 0.6rem;">🌌 Taros Media</h2>
+            <p>Вымышленная вселенная, где музыка, мифы и технологии переплетаются. Каждый чарт — глава. Каждый трек — артефакт.</p>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Персонажи</h3>
+                <p>Агент 15, Амбал, Ледяной Борец, Кибермонах и другие.</p>
+                <a href="agent15.html" class="btn-sm">Агент 15</a>
+                <a href="ambal.html" class="btn-sm">Амбал</a>
+                <a href="icefighter.html" class="btn-sm">Ледяной Борец</a>
+            </div>
+            <div class="card">
+                <h3>Визуальная эстетика</h3>
+                <p>Арты, маскоты и атмосфера северной мифологии + киберпанк.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 4 -->
+    <div id="tab4" class="tab-panel">
+        <h2 style="font-weight: 500;">Новинки и плейлисты</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Недавний релиз</h3>
+                <p>Alex Taros — «Northern Lights»</p>
+                <a href="#" class="btn-sm">Слушать</a>
+            </div>
+            <div class="card">
+                <h3>Плейлисты</h3>
+                <p>Подборки для работы, утра и вселенной Taros Media.</p>
+                <a href="#" class="btn-sm">Открыть</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© Alex Taros / Taros Media. Все права на музыкальные чарты и вымышленную вселенную защищены.</p>
+    </footer>
+</div>
+
+<script>
+    const menuItems = document.querySelectorAll('.menu-item');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    function switchTab(tabId) {
+        panels.forEach(p => p.classList.remove('active-panel'));
+        document.getElementById(tabId)?.classList.add('active-panel');
         menuItems.forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                const tabId = this.getAttribute('data-tab');
-                if (tabId) switchTab(tabId);
-            });
+            btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
         });
-    </script>
+    }
 
+    menuItems.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            if (tabId) switchTab(tabId);
+        });
+    });
+</script>
 </body>
 </html>
